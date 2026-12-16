@@ -1,0 +1,50 @@
+<Window x:Class="BookStore.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Книжный магазин" Width="760" Height="500"
+        MinWidth="600" MinHeight="420" WindowStartupLocation="CenterScreen">
+    <Grid Margin="20">
+        <!-- форма входа -->
+        <StackPanel x:Name="LoginPanel" Width="260"
+                    HorizontalAlignment="Center" VerticalAlignment="Center">
+            <TextBlock Text="Вход в книжный магазин" FontSize="20"
+                       Margin="0,0,0,16"/>
+            <TextBlock Text="Логин"/>
+            <TextBox x:Name="LoginBox" Margin="0,4,0,10"/>
+            <TextBlock Text="Пароль"/>
+            <PasswordBox x:Name="PasswordInput" Margin="0,4,0,12"/>
+            <Button Content="Войти" Height="30" IsDefault="True"
+                    Click="Login_Click"/>
+            <TextBlock x:Name="LoginError" Foreground="Firebrick" Margin="0,8,0,0"/>
+        </StackPanel>
+
+        <!-- каталог после входа -->
+        <DockPanel x:Name="CatalogPanel" Visibility="Collapsed">
+            <TextBlock x:Name="UserInfo" DockPanel.Dock="Top"
+                       FontSize="20" Margin="0,0,0,12"/>
+
+            <Button DockPanel.Dock="Top" Content="Выйти" Padding="12,5"
+                    HorizontalAlignment="Left" Margin="0,0,0,12"
+                    Click="Logout_Click"/>
+
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,12">
+                <Button x:Name="RefreshButton" Content="Обновить" Padding="12,5" Margin="0,0,8,0" Click="Refresh_Click"/>
+                <Button x:Name="EditButton" Content="Изменить книги" Padding="12,5" Click="Edit_Click"/>
+            </StackPanel>
+            <Grid>
+                <ListBox x:Name="ClientBooks" DisplayMemberPath="DisplayText"/>
+                <DataGrid x:Name="EmployeeBooks" IsReadOnly="True"
+                          AutoGenerateColumns="False" CanUserAddRows="False">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Название" Width="*"
+                                            Binding="{Binding Title}"/>
+                        <DataGridTextColumn Header="Автор" Width="*"
+                                            Binding="{Binding Author}"/>
+                        <DataGridTextColumn Header="Цена, ₽" Width="100"
+                                            Binding="{Binding Price}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </DockPanel>
+    </Grid>
+</Window>
